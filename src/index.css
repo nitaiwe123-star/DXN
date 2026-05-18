@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Hind Siliguri", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-gold: #D4AF37;
+  --color-gold-hover: #F2D472;
+  --color-dxn-green: #008D36;
+  --color-dxn-red: #E21F26;
+  --color-premium-black: #0F0F0F;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-premium-black text-white font-sans antialiased;
+  }
+}
+
+.glass {
+  @apply bg-glass backdrop-blur-xl border border-glass-border shadow-2xl;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F2D472 50%, #B8860B 100%);
+}
+
+.gold-text {
+  @apply text-gold bg-clip-text;
+  background-image: linear-gradient(135deg, #D4AF37 0%, #F2D472 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

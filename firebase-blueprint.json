@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Premium user profile with gamification stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "rank": { "type": "string", "enum": ["Distributor", "Star Agent", "Star Ruby", "Star Diamond", "Executive Star Diamond", "Crown Ambassador"] },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streakCount": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "format": "date-time" },
+        "preferredLanguage": { "type": "string", "enum": ["bn", "en"] },
+        "themeColor": { "type": "string" },
+        "visionBoard": { "type": "array", "items": { "type": "string" } },
+        "dreamIncome": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Prospect": {
+      "title": "Prospect",
+      "description": "Mini CRM prospect profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "interestLevel": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "status": { "type": "string", "enum": ["New Lead", "Interested", "Follow-up Needed", "Ready to Join", "Customer", "Team Member"] },
+        "productInterest": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "lastFollowUp": { "type": "string", "format": "date-time" },
+        "nextFollowUp": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "status"]
+    },
+    "Activity": {
+      "title": "Business Activity",
+      "description": "Daily business activity tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "count": { "type": "integer" },
+        "target": { "type": "integer" },
+        "date": { "type": "string", "format": "date" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "date"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Habit tracker status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "streak": { "type": "integer" },
+        "history": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name"]
+    },
+    "TeamMember": {
+      "title": "Team Member",
+      "description": "Downline hierarchy record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "leaderId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "rank": { "type": "string" },
+        "performanceScore": { "type": "number" },
+        "isConsistent": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["leaderId", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/prospects/{prospectId}": {
+      "schema": "Prospect",
+      "description": "Prospects for CRM"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Business activities and targets"
+    },
+    "/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Personal habits"
+    },
+    "/team/{membershipId}": {
+      "schema": "TeamMember",
+      "description": "Team hierarchy records"
+    }
+  }
+}

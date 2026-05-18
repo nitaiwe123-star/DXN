@@ -1,0 +1,6 @@
+{
+  "name": "DXN Business Operating System",
+  "description": "Elite AI-powered business growth platform for DXN leaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
